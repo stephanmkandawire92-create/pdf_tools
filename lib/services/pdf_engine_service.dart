@@ -3,7 +3,9 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:pdf/pdf.dart' show PdfColor;
+import 'package:pdf/pdf.dart' show PdfColor;
 import 'package:pdf/widgets.dart' as pw;
+import 'package:pdf_manipulator/pdf_manipulator.dart' as pm;
 
 import '../domain/models/pdf_operation.dart';
 
@@ -16,6 +18,10 @@ class PdfEngineService {
     PdfOperationRequest request,
   ) async {
     try {
+      if (request.featureId == 'merge_pdf') {
+        return await _mergePdfs(request);
+      }
+
       Uint8List? inputBytes = request.inputBytes;
 
       // Reject oversized path-backed files before allocating their contents.
@@ -36,6 +42,10 @@ class PdfEngineService {
       }
 
       switch (request.featureId) {
+        case 'compress_pdf':
+          return await _compressPdf(inputBytes);
+        case 'watermark_pdf':
+          return await _watermarkPdf(inputBytes, request.parameters);
         case 'jpg_to_pdf':
           return await _imageToPdf(inputBytes);
         case 'txt_to_pdf':
@@ -227,6 +237,121 @@ class PdfEngineService {
     }
     return rows;
   }
+
+
+  static Future<PdfOperationResult> _mergePdfs(
+    PdfOperationRequest request,
+  ) async {
+    final rawPaths = request.parameters['paths'];
+    final paths = rawPaths is List
+        ? rawPaths.whereType<String>().where((path) => path.isNotEmpty).toList()
+        : <String>[];
+    if (paths.length < 2) {
+      return _failure('Select at least two PDF files to merge.');
+    }
+
+    final sources = <pm.DataSource>[];
+    var totalBytes = 0;
+    for (final path in paths) {
+      final file = File(path);
+      final size = await file.length();
+      totalBytes += size;
+      if (totalBytes > _maxInputBytes) {
+        return _failure('The combined input files exceed the 100 MB processing limit.');
+      }
+      final bytes = await file.readAsBytes();
+      if (!_hasPdfSignature(bytes)) {
+        return _failure('One of the selected files is not a valid PDF.');
+      }
+      sources.add(pm.MemorySource(bytes));
+    }
+
+    final engine = pm.Pdf();
+    final output = pm.MemorySink();
+    try {
+      await engine.merge(sources, output);
+      final bytes = output.takeBytes();
+      if (!_hasPdfSignature(bytes)) {
+        return _failure('The PDF engine did not produce a valid PDF.');
+      }
+      return _success(
+        bytes,
+        'PDF files merged successfully.',
+        'merged_pdf_${DateTime.now().millisecondsSinceEpoch}.pdf',
+        totalBytes,
+      );
+    } finally {
+      await engine.dispose();
+    }
+  }
+
+  static Future<PdfOperationResult> _compressPdf(Uint8List bytes) async {
+    if (!_hasPdfSignature(bytes)) {
+      return _failure('The selected file is not a valid PDF.');
+    }
+    final engine = pm.Pdf();
+    final output = pm.MemorySink();
+    try {
+      await engine.compress(pm.MemorySource(bytes), output);
+      final compressed = output.takeBytes();
+      if (!_hasPdfSignature(compressed)) {
+        return _failure('The PDF engine did not produce a valid PDF.');
+      }
+      return _success(
+        compressed,
+        compressed.length < bytes.length
+            ? 'PDF compressed successfully.'
+            : 'PDF optimized successfully. This file was already compact, so its size did not decrease.',
+        'compressed_pdf_${DateTime.now().millisecondsSinceEpoch}.pdf',
+        bytes.length,
+      );
+    } finally {
+      await engine.dispose();
+    }
+  }
+
+  static Future<PdfOperationResult> _watermarkPdf(
+    Uint8List bytes,
+    Map<String, dynamic> parameters,
+  ) async {
+    if (!_hasPdfSignature(bytes)) {
+      return _failure('The selected file is not a valid PDF.');
+    }
+    final text = (parameters['text'] as String? ?? '').trim();
+    if (text.isEmpty) {
+      return _failure('Enter watermark text before processing the PDF.');
+    }
+    final engine = pm.Pdf();
+    final output = pm.MemorySink();
+    try {
+      await engine.watermark(
+        pm.MemorySource(bytes),
+        output,
+        text: text,
+        style: pm.PdfWatermarkStyle(opacity: 0.2, fontSize: 60),
+      );
+      final watermarked = output.takeBytes();
+      if (!_hasPdfSignature(watermarked)) {
+        return _failure('The PDF engine did not produce a valid PDF.');
+      }
+      return _success(
+        watermarked,
+        'Watermark added successfully.',
+        'watermarked_pdf_${DateTime.now().millisecondsSinceEpoch}.pdf',
+        bytes.length,
+      );
+    } finally {
+      await engine.dispose();
+    }
+  }
+
+  static bool _hasPdfSignature(Uint8List bytes) =>
+      bytes.length >= 5 &&
+      bytes[0] == 0x25 &&
+      bytes[1] == 0x50 &&
+      bytes[2] == 0x44 &&
+      bytes[3] == 0x46 &&
+      bytes[4] == 0x2D;
 
   static bool _hasJpegSignature(Uint8List bytes) =>
       bytes.length >= 3 &&
