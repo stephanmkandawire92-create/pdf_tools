@@ -105,12 +105,41 @@ class _ToolExecutionScreenState extends State<ToolExecutionScreen> {
       parameters: params,
     );
 
-    final res = await PdfEngineService.executeOperation(request);
+    PdfOperationResult res;
+    try {
+      res = await PdfEngineService.executeOperation(request);
 
-    if (res.success && res.outputBytes != null) {
-      await FileManagerService.saveOutputBytes(res.outputBytes!, res.outputName ?? 'output.pdf');
+      if (res.success && res.outputBytes != null) {
+        final savedFile = await FileManagerService.saveOutputBytes(
+          res.outputBytes!,
+          res.outputName ?? 'output.pdf',
+        );
+        if (savedFile == null) {
+          res = PdfOperationResult(
+            success: false,
+            message: 'The operation completed, but the output could not be saved. Check device storage permissions and available space.',
+          );
+        } else {
+          res = PdfOperationResult(
+            success: true,
+            message: '${res.message} Saved output to ${savedFile.path}',
+            outputPath: savedFile.path,
+            outputBytes: res.outputBytes,
+            outputName: res.outputName,
+            originalSize: res.originalSize,
+            compressedSize: res.compressedSize,
+            metadata: res.metadata,
+          );
+        }
+      }
+    } catch (_) {
+      res = PdfOperationResult(
+        success: false,
+        message: 'The operation could not be completed. Please try again with a valid input file.',
+      );
     }
 
+    if (!mounted) return;
     setState(() {
       _isProcessing = false;
       _result = res;
