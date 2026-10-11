@@ -436,7 +436,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.organization,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.implementedWithLimitations, note: 'Offline rotation of all pages by 90, 180, or 270 degrees'),
       iconKey: IconDataKey.rotate,
     ),
     PdfFeature(
@@ -498,7 +498,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.security,
       inputFormats: ['PDF (Encrypted)'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.implementedWithLimitations, note: 'Offline password removal for PDFs when the correct password is supplied'),
       iconKey: IconDataKey.unlock,
     ),
     PdfFeature(
@@ -510,7 +510,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.security,
       inputFormats: ['PDF'],
       outputFormats: ['PDF (Encrypted)'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.implementedWithLimitations, note: 'AES-256 password encryption'),
       iconKey: IconDataKey.protect,
     ),
     PdfFeature(
