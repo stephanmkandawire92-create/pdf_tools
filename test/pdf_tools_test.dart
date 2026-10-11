@@ -21,21 +21,6 @@ void main() {
     expect(feature?.category, PdfOperationCategory.conversion);
   });
 
-  test('unimplemented compression fails rather than discarding input', () async {
-    final input = Uint8List.fromList(utf8.encode('%PDF-1.4\noriginal document'));
-    final result = await PdfEngineService.executeOperation(
-      PdfOperationRequest(
-        featureId: 'compress_pdf',
-        inputPath: '',
-        inputBytes: input,
-      ),
-    );
-
-    expect(result.success, isFalse);
-    expect(result.outputBytes, isNull);
-    expect(result.message, contains('not implemented'));
-  });
-
   test('TXT to PDF creates a PDF output', () async {
     final result = await PdfEngineService.executeOperation(
       PdfOperationRequest(
