@@ -1,35 +1,141 @@
-import 'package:flutter/material.dart';
+import 'dart:typed_data';
 
-class AppTheme {
-  static ThemeData get lightTheme {
-    return ThemeData(
-      useMaterial3: true,
-      brightness: Brightness.light,
-      scaffoldBackgroundColor: const Color(0xFFF8FAFC),
-      colorScheme: const ColorScheme.light(
-        surface: Colors.white,
-        primary: Color(0xFFE53935),
-        secondary: Color(0xFF1E3A8A),
-        onSurface: Color(0xFF0F172A),
-        onSurfaceVariant: Color(0xFF64748B),
-      ),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: Colors.white,
-        foregroundColor: Color(0xFF0F172A),
-        elevation: 0,
-        surfaceTintColor: Colors.transparent,
-      ),
-      cardTheme: CardThemeData(
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: const BorderSide(color: Color(0xFFE2E8F0), width: 1),
-        ),
-        color: Colors.white,
-      ),
-      dividerColor: const Color(0xFFE2E8F0),
-    );
-  }
-
-  static ThemeData get darkTheme => lightTheme;
+enum PdfOperationCategory {
+  conversion,
+  editing,
+  organization,
+  security,
+  scanning,
 }
+
+enum PlatformCapabilityStatus {
+  implemented,
+  implementedWithLimitations,
+  requiresLocalComponent,
+  notImplemented,
+}
+
+class PlatformCapability {
+  final bool android;
+  final bool ios;
+  final bool windows;
+  final bool macos;
+  final bool linux;
+  final PlatformCapabilityStatus status;
+  final String note;
+
+  const PlatformCapability({
+    this.android = true,
+    this.ios = true,
+    this.windows = true,
+    this.macos = true,
+    this.linux = true,
+    this.status = PlatformCapabilityStatus.implemented,
+    this.note = 'Fully supported offline',
+  });
+}
+
+class PdfFeature {
+  final String id;
+  final String title;
+  final String description;
+  final String? subtitle;
+  final String? badgeText;
+  final PdfOperationCategory category;
+  final List<String> inputFormats;
+  final List<String> outputFormats;
+  final PlatformCapability capability;
+  final IconDataKey iconKey;
+
+  const PdfFeature({
+    required this.id,
+    required this.title,
+    required this.description,
+    this.subtitle,
+    this.badgeText,
+    required this.category,
+    required this.inputFormats,
+    required this.outputFormats,
+    required this.capability,
+    required this.iconKey,
+  });
+}
+
+enum IconDataKey {
+  compress,
+  convert,
+  ocr,
+  powerpoint,
+  image,
+  excel,
+  word,
+  pdfa,
+  text,
+  rtf,
+  odt,
+  odp,
+  ods,
+  hwp,
+  html,
+  epub,
+  zip,
+  csv,
+  edit,
+  annotate,
+  form,
+  read,
+  scan,
+  crop,
+  redact,
+  watermark,
+  numberPages,
+  deletePages,
+  extractPages,
+  rotate,
+  merge,
+  organize,
+  split,
+  sign,
+  unlock,
+  protect,
+  flatten,
+}
+
+class PdfOperationRequest {
+  final String featureId;
+  final String inputPath;
+  final Uint8List? inputBytes;
+  final String? inputName;
+  final Map<String, dynamic> parameters;
+
+  PdfOperationRequest({
+    required this.featureId,
+    required this.inputPath,
+    this.inputBytes,
+    this.inputName,
+    this.parameters = const {},
+  });
+}
+
+class PdfOperationResult {
+  final bool success;
+  final String message;
+  final String? outputPath;
+  final Uint8List? outputBytes;
+  final String? outputName;
+  final int? originalSize;
+  final int? compressedSize;
+  final Map<String, dynamic> metadata;
+
+  PdfOperationResult({
+    required this.success,
+    required this.message,
+    this.outputPath,
+    this.outputBytes,
+    this.outputName,
+    this.originalSize,
+    this.compressedSize,
+    this.metadata = const {},
+  });
+}
+
