@@ -43,9 +43,15 @@ class PdfEngineService {
 
       switch (request.featureId) {
         case 'compress_pdf':
-          return await _compressPdf(inputBytes);
+          return await _compressPdf(inputBytes, request.parameters);
+        case 'rotate_pdf':
+          return await _rotatePdf(inputBytes, request.parameters);
         case 'watermark_pdf':
           return await _watermarkPdf(inputBytes, request.parameters);
+        case 'protect_pdf':
+          return await _protectPdf(inputBytes, request.parameters);
+        case 'unlock_pdf':
+          return await _unlockPdf(inputBytes, request.parameters);
         case 'jpg_to_pdf':
           return await _imageToPdf(inputBytes);
         case 'txt_to_pdf':
@@ -285,14 +291,23 @@ class PdfEngineService {
     }
   }
 
-  static Future<PdfOperationResult> _compressPdf(Uint8List bytes) async {
+  static Future<PdfOperationResult> _compressPdf(
+    Uint8List bytes,
+    Map<String, dynamic> parameters,
+  ) async {
     if (!_hasPdfSignature(bytes)) {
       return _failure('The selected file is not a valid PDF.');
     }
     final engine = pm.Pdf();
     final output = pm.MemorySink();
     try {
-      await engine.compress(pm.MemorySource(bytes), output);
+      await engine.compress(
+        pm.MemorySource(bytes),
+        output,
+        images: parameters['mode'] == 'strong'
+            ? pm.PdfImagePolicy.screen
+            : pm.PdfImagePolicy.ebook,
+      );
       final compressed = output.takeBytes();
       if (!_hasPdfSignature(compressed)) {
         return _failure('The PDF engine did not produce a valid PDF.');
@@ -303,6 +318,113 @@ class PdfEngineService {
             ? 'PDF compressed successfully.'
             : 'PDF optimized successfully. This file was already compact, so its size did not decrease.',
         'compressed_pdf_${DateTime.now().millisecondsSinceEpoch}.pdf',
+        bytes.length,
+      );
+    } finally {
+      await engine.dispose();
+    }
+  }
+
+
+  static Future<PdfOperationResult> _rotatePdf(
+    Uint8List bytes,
+    Map<String, dynamic> parameters,
+  ) async {
+    if (!_hasPdfSignature(bytes)) {
+      return _failure('The selected file is not a valid PDF.');
+    }
+    final degrees = parameters['angle'] is int ? parameters['angle'] as int : 90;
+    if (![90, 180, 270].contains(degrees)) {
+      return _failure('Choose a rotation angle of 90, 180, or 270 degrees.');
+    }
+    final engine = pm.Pdf();
+    final output = pm.MemorySink();
+    try {
+      await engine.rotateAllPages(
+        pm.MemorySource(bytes),
+        output,
+        degrees: degrees,
+      );
+      final rotated = output.takeBytes();
+      if (!_hasPdfSignature(rotated)) {
+        return _failure('The PDF engine did not produce a valid PDF.');
+      }
+      return _success(
+        rotated,
+        'All PDF pages rotated by $degrees degrees.',
+        'rotated_pdf_${DateTime.now().millisecondsSinceEpoch}.pdf',
+        bytes.length,
+      );
+    } finally {
+      await engine.dispose();
+    }
+  }
+
+  static Future<PdfOperationResult> _protectPdf(
+    Uint8List bytes,
+    Map<String, dynamic> parameters,
+  ) async {
+    if (!_hasPdfSignature(bytes)) {
+      return _failure('The selected file is not a valid PDF.');
+    }
+    final password = (parameters['password'] as String? ?? '').trim();
+    if (password.isEmpty) {
+      return _failure('Enter a password to protect the PDF.');
+    }
+    final engine = pm.Pdf();
+    final output = pm.MemorySink();
+    try {
+      await engine.encrypt(
+        pm.MemorySource(bytes),
+        output,
+        encryption: pm.PdfEncryptionConfig(
+          ownerPassword: password,
+          userPassword: password,
+          algorithm: pm.PdfEncryptionAlgorithm.aes256,
+        ),
+      );
+      final protected = output.takeBytes();
+      if (!_hasPdfSignature(protected)) {
+        return _failure('The PDF engine did not produce a valid PDF.');
+      }
+      return _success(
+        protected,
+        'PDF protected with password encryption.',
+        'protected_pdf_${DateTime.now().millisecondsSinceEpoch}.pdf',
+        bytes.length,
+      );
+    } finally {
+      await engine.dispose();
+    }
+  }
+
+  static Future<PdfOperationResult> _unlockPdf(
+    Uint8List bytes,
+    Map<String, dynamic> parameters,
+  ) async {
+    if (!_hasPdfSignature(bytes)) {
+      return _failure('The selected file is not a valid PDF.');
+    }
+    final password = (parameters['password'] as String? ?? '').trim();
+    if (password.isEmpty) {
+      return _failure('Enter the current PDF password to unlock the file.');
+    }
+    final engine = pm.Pdf();
+    final output = pm.MemorySink();
+    try {
+      await engine.decrypt(
+        pm.MemorySource(bytes),
+        output,
+        password: password,
+      );
+      final unlocked = output.takeBytes();
+      if (!_hasPdfSignature(unlocked)) {
+        return _failure('The PDF engine did not produce a valid PDF.');
+      }
+      return _success(
+        unlocked,
+        'PDF password protection removed successfully.',
+        'unlocked_pdf_${DateTime.now().millisecondsSinceEpoch}.pdf',
         bytes.length,
       );
     } finally {
