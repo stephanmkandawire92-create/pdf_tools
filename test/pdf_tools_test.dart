@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -91,6 +92,78 @@ void main() {
 
     expect(result.success, isFalse);
     expect(result.outputBytes, isNull);
+  });
+
+
+  test('PDF compression returns a valid PDF', () async {
+    final source = await PdfEngineService.executeOperation(
+      PdfOperationRequest(
+        featureId: 'txt_to_pdf',
+        inputPath: '',
+        inputBytes: Uint8List.fromList(utf8.encode('A sample document to optimize.')),
+      ),
+    );
+    final result = await PdfEngineService.executeOperation(
+      PdfOperationRequest(
+        featureId: 'compress_pdf',
+        inputPath: '',
+        inputBytes: source.outputBytes,
+      ),
+    );
+
+    expect(result.success, isTrue, reason: result.message);
+    expect(utf8.decode(result.outputBytes!.take(5).toList()), '%PDF-');
+  });
+
+  test('text watermark returns a valid PDF', () async {
+    final source = await PdfEngineService.executeOperation(
+      PdfOperationRequest(
+        featureId: 'txt_to_pdf',
+        inputPath: '',
+        inputBytes: Uint8List.fromList(utf8.encode('A sample document to watermark.')),
+      ),
+    );
+    final result = await PdfEngineService.executeOperation(
+      PdfOperationRequest(
+        featureId: 'watermark_pdf',
+        inputPath: '',
+        inputBytes: source.outputBytes,
+        parameters: {'text': 'CONFIDENTIAL'},
+      ),
+    );
+
+    expect(result.success, isTrue, reason: result.message);
+    expect(utf8.decode(result.outputBytes!.take(5).toList()), '%PDF-');
+  });
+
+  test('merge combines two PDF files into a valid PDF', () async {
+    final source = await PdfEngineService.executeOperation(
+      PdfOperationRequest(
+        featureId: 'txt_to_pdf',
+        inputPath: '',
+        inputBytes: Uint8List.fromList(utf8.encode('A sample page.')),
+      ),
+    );
+    final tempDir = await Directory.systemTemp.createTemp('pdf-tools-merge-test');
+    try {
+      final first = File('${tempDir.path}/first.pdf');
+      final second = File('${tempDir.path}/second.pdf');
+      await first.writeAsBytes(source.outputBytes!);
+      await second.writeAsBytes(source.outputBytes!);
+
+      final result = await PdfEngineService.executeOperation(
+        PdfOperationRequest(
+          featureId: 'merge_pdf',
+          inputPath: first.path,
+          parameters: {'paths': [first.path, second.path]},
+        ),
+      );
+
+      expect(result.success, isTrue, reason: result.message);
+      expect(utf8.decode(result.outputBytes!.take(5).toList()), '%PDF-');
+    } finally {
+      await tempDir.delete(recursive: true);
+    }
   });
 
   test('empty input is rejected', () async {
