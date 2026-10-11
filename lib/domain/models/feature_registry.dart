@@ -12,7 +12,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.implementedWithLimitations, note: 'Offline compression and PDF optimization'),
       iconKey: IconDataKey.compress,
     ),
     PdfFeature(
@@ -388,7 +388,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.organization,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.implementedWithLimitations, note: 'Offline text watermarking; fixed opacity and size'),
       iconKey: IconDataKey.watermark,
     ),
     PdfFeature(
@@ -448,7 +448,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.organization,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.implementedWithLimitations, note: 'Offline merging of multiple PDF files'),
       iconKey: IconDataKey.merge,
     ),
     PdfFeature(
