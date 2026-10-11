@@ -288,7 +288,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['CSV'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implementedWithLimitations, note: 'Text export only; table formatting is not supported'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Offline CSV parsing and multipage table export'),
       iconKey: IconDataKey.csv,
     ),
 
