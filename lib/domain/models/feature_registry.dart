@@ -12,7 +12,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Offline lossless/lossy compression'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.compress,
     ),
     PdfFeature(
@@ -24,7 +24,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['PDF', 'Word', 'Excel', 'Image'],
       outputFormats: ['PDF', 'Word', 'Excel', 'Image'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Local multi-format conversion'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.convert,
     ),
     PdfFeature(
@@ -36,7 +36,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['PDF', 'JPG', 'PNG'],
       outputFormats: ['PDF (Searchable)'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implementedWithLimitations, note: 'Offline embedded pattern matching OCR'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.ocr,
     ),
     PdfFeature(
@@ -48,7 +48,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['PPTX'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implementedWithLimitations, note: 'Slide layout reconstruction'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.powerpoint,
     ),
     PdfFeature(
@@ -60,7 +60,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['PDF'],
       outputFormats: ['PPTX'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implementedWithLimitations, note: 'Page image slide export'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.powerpoint,
     ),
     PdfFeature(
@@ -72,7 +72,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['JPG', 'JPEG'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Fully supported offline'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Supported by the current offline processing engine'),
       iconKey: IconDataKey.image,
     ),
     PdfFeature(
@@ -84,7 +84,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['PDF'],
       outputFormats: ['JPG'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Page rendering via printing/pdf'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.image,
     ),
     PdfFeature(
@@ -96,7 +96,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['PDF'],
       outputFormats: ['PNG'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Lossless page export'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.image,
     ),
     PdfFeature(
@@ -108,7 +108,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['XLSX', 'CSV'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Table formatting engine'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.excel,
     ),
     PdfFeature(
@@ -120,7 +120,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['PDF'],
       outputFormats: ['XLSX', 'CSV'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implementedWithLimitations, note: 'Heuristic table boundary detection'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.excel,
     ),
     PdfFeature(
@@ -132,7 +132,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['DOCX'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Document parsing and layout'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.word,
     ),
     PdfFeature(
@@ -144,7 +144,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['PDF'],
       outputFormats: ['DOCX'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implementedWithLimitations, note: 'Paragraph and text flow extraction'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.word,
     ),
     PdfFeature(
@@ -156,7 +156,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['PDF'],
       outputFormats: ['PDF/A-1b', 'PDF/A-2b'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Archival profile compliance'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.pdfa,
     ),
     PdfFeature(
@@ -168,7 +168,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['PAGES'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implementedWithLimitations, note: 'Structured content export'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.convert,
     ),
     PdfFeature(
@@ -180,7 +180,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['TXT'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Fully supported offline'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Supported by the current offline processing engine'),
       iconKey: IconDataKey.text,
     ),
     PdfFeature(
@@ -192,7 +192,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['RTF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Rich text formatting engine'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.rtf,
     ),
     PdfFeature(
@@ -204,7 +204,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['ODT'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'OpenXML/ODF parser'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.odt,
     ),
     PdfFeature(
@@ -216,7 +216,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['ODP'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implementedWithLimitations, note: 'Presentation parser'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.odp,
     ),
     PdfFeature(
@@ -228,7 +228,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['ODS'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Spreadsheet parser'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.ods,
     ),
     PdfFeature(
@@ -240,7 +240,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['HWP'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implementedWithLimitations, note: 'Hangul document structure parser'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.hwp,
     ),
     PdfFeature(
@@ -252,7 +252,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['HTML', 'HTM'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'HTML layout engine'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.html,
     ),
     PdfFeature(
@@ -264,7 +264,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['EPUB'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implementedWithLimitations, note: 'EPUB container and chapter renderer'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.epub,
     ),
     PdfFeature(
@@ -276,7 +276,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['ZIP'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Archive extraction and compiler'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.zip,
     ),
     PdfFeature(
@@ -288,7 +288,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['CSV'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Fully supported offline'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.implementedWithLimitations, note: 'Text export only; table formatting is not supported'),
       iconKey: IconDataKey.csv,
     ),
 
@@ -302,7 +302,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.editing,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Vector overlay and content insertion'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.edit,
     ),
     PdfFeature(
@@ -314,7 +314,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.editing,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Comprehensive markup tools'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.annotate,
     ),
     PdfFeature(
@@ -326,7 +326,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.editing,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'AcroForm interactive fields support'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.form,
     ),
     PdfFeature(
@@ -338,7 +338,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.editing,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Full rendering engine with search'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.read,
     ),
     PdfFeature(
@@ -350,7 +350,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.editing,
       inputFormats: ['Camera', 'Images'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Camera integration and edge detection'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.scan,
     ),
 
@@ -364,7 +364,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.organization,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Page media box adjustment'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.crop,
     ),
     PdfFeature(
@@ -376,7 +376,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.organization,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Permanent content removal and redaction'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.redact,
     ),
     PdfFeature(
@@ -388,7 +388,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.organization,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Customizable stamp overlay'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.watermark,
     ),
     PdfFeature(
@@ -400,7 +400,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.organization,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Dynamic header/footer numbering'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.numberPages,
     ),
     PdfFeature(
@@ -412,7 +412,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.organization,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Page pruning engine'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.deletePages,
     ),
     PdfFeature(
@@ -424,7 +424,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.organization,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Page subset extraction'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.extractPages,
     ),
     PdfFeature(
@@ -436,7 +436,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.organization,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Page rotation transformation'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.rotate,
     ),
     PdfFeature(
@@ -448,7 +448,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.organization,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Multi-document concatenation'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.merge,
     ),
     PdfFeature(
@@ -460,7 +460,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.organization,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Visual page grid manager'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.organize,
     ),
     PdfFeature(
@@ -472,7 +472,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.organization,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Document fragmentation engine'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.split,
     ),
 
@@ -486,7 +486,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.security,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Visual signature and certificate stamping'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.sign,
     ),
     PdfFeature(
@@ -498,7 +498,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.security,
       inputFormats: ['PDF (Encrypted)'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Authorized password decryption'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.unlock,
     ),
     PdfFeature(
@@ -510,7 +510,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.security,
       inputFormats: ['PDF'],
       outputFormats: ['PDF (Encrypted)'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'AES password encryption and permissions'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.protect,
     ),
     PdfFeature(
@@ -522,7 +522,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.security,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.implemented, note: 'Form field and annotation flattening'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
       iconKey: IconDataKey.flatten,
     ),
   ];
