@@ -54,17 +54,10 @@ class _ToolExecutionScreenState extends State<ToolExecutionScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Loaded document: ${path.split('/').last}')),
       );
-    } else {
-      // Auto fallback sample test document so uploading never stalls
-      final sample = await FileManagerService.createSampleTestPdf();
-      setState(() {
-        if (widget.feature.id == 'merge_pdf') {
-          _selectedFilePaths.add(sample);
-        }
-        _selectedFilePath = sample;
-      });
+    } else if (mounted) {
+      // A cancelled or failed picker must not silently substitute a sample file.
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Loaded sample test document successfully!')),
+        const SnackBar(content: Text('No file selected. Please choose a document and try again.')),
       );
     }
   }
