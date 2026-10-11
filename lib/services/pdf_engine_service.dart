@@ -46,6 +46,10 @@ class PdfEngineService {
           return await _compressPdf(inputBytes, request.parameters);
         case 'rotate_pdf':
           return await _rotatePdf(inputBytes, request.parameters);
+        case 'pdf_to_pdfa':
+          return await _convertToPdfA(inputBytes);
+        case 'flatten_pdf':
+          return await _flattenPdfForms(inputBytes);
         case 'watermark_pdf':
           return await _watermarkPdf(inputBytes, request.parameters);
         case 'protect_pdf':
@@ -325,6 +329,53 @@ class PdfEngineService {
     }
   }
 
+
+
+  static Future<PdfOperationResult> _convertToPdfA(Uint8List bytes) async {
+    if (!_hasPdfSignature(bytes)) {
+      return _failure('The selected file is not a valid PDF.');
+    }
+    final engine = pm.Pdf();
+    final output = pm.MemorySink();
+    try {
+      await engine.convertToPdfA(pm.MemorySource(bytes), output, level: 1);
+      final converted = output.takeBytes();
+      if (!_hasPdfSignature(converted)) {
+        return _failure('The PDF engine did not produce a valid PDF/A file.');
+      }
+      return _success(
+        converted,
+        'PDF converted to PDF/A format.',
+        'pdfa_${DateTime.now().millisecondsSinceEpoch}.pdf',
+        bytes.length,
+      );
+    } finally {
+      await engine.dispose();
+    }
+  }
+
+  static Future<PdfOperationResult> _flattenPdfForms(Uint8List bytes) async {
+    if (!_hasPdfSignature(bytes)) {
+      return _failure('The selected file is not a valid PDF.');
+    }
+    final engine = pm.Pdf();
+    final output = pm.MemorySink();
+    try {
+      await engine.flattenForms(pm.MemorySource(bytes), output);
+      final flattened = output.takeBytes();
+      if (!_hasPdfSignature(flattened)) {
+        return _failure('The PDF engine did not produce a valid PDF.');
+      }
+      return _success(
+        flattened,
+        'PDF form fields flattened successfully.',
+        'flattened_pdf_${DateTime.now().millisecondsSinceEpoch}.pdf',
+        bytes.length,
+      );
+    } finally {
+      await engine.dispose();
+    }
+  }
 
   static Future<PdfOperationResult> _rotatePdf(
     Uint8List bytes,
