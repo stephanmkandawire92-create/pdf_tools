@@ -35,7 +35,7 @@ class PdfEngineService {
           return await _textToPdf(inputBytes, request.featureId);
         default:
           return _failure(
-            'The "\${request.featureId}" operation is not implemented yet. '
+            'The "${request.featureId}" operation is not implemented yet. '
             'No output was created and the input file was not changed.',
           );
       }
@@ -65,7 +65,7 @@ class PdfEngineService {
     return _success(
       output,
       'Image converted to PDF.',
-      'image_to_pdf_\${DateTime.now().millisecondsSinceEpoch}.pdf',
+      'image_to_pdf_${DateTime.now().millisecondsSinceEpoch}.pdf',
       bytes.length,
     );
   }
@@ -92,7 +92,7 @@ class PdfEngineService {
       featureId == 'csv_to_pdf'
           ? 'CSV text exported to PDF. Table formatting is not currently supported.'
           : 'Text converted to PDF.',
-      '\${prefix}_to_pdf_\${DateTime.now().millisecondsSinceEpoch}.pdf',
+      '${prefix}_to_pdf_${DateTime.now().millisecondsSinceEpoch}.pdf',
       bytes.length,
     );
   }
