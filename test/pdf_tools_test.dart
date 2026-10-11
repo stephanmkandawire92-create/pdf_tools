@@ -218,6 +218,47 @@ void main() {
     expect(utf8.decode(unlocked.outputBytes!.take(5).toList()), '%PDF-');
   });
 
+
+  test('PDF/A conversion returns a valid PDF', () async {
+    final source = await PdfEngineService.executeOperation(
+      PdfOperationRequest(
+        featureId: 'txt_to_pdf',
+        inputPath: '',
+        inputBytes: Uint8List.fromList(utf8.encode('PDF/A conversion test.')),
+      ),
+    );
+    final result = await PdfEngineService.executeOperation(
+      PdfOperationRequest(
+        featureId: 'pdf_to_pdfa',
+        inputPath: '',
+        inputBytes: source.outputBytes,
+      ),
+    );
+
+    expect(result.success, isTrue, reason: result.message);
+    expect(utf8.decode(result.outputBytes!.take(5).toList()), '%PDF-');
+  });
+
+  test('flatten forms returns a valid PDF', () async {
+    final source = await PdfEngineService.executeOperation(
+      PdfOperationRequest(
+        featureId: 'txt_to_pdf',
+        inputPath: '',
+        inputBytes: Uint8List.fromList(utf8.encode('Flattening test.')),
+      ),
+    );
+    final result = await PdfEngineService.executeOperation(
+      PdfOperationRequest(
+        featureId: 'flatten_pdf',
+        inputPath: '',
+        inputBytes: source.outputBytes,
+      ),
+    );
+
+    expect(result.success, isTrue, reason: result.message);
+    expect(utf8.decode(result.outputBytes!.take(5).toList()), '%PDF-');
+  });
+
   test('empty input is rejected', () async {
     final result = await PdfEngineService.executeOperation(
       PdfOperationRequest(
