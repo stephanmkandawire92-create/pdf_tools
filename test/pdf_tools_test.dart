@@ -49,19 +49,19 @@ void main() {
     expect(utf8.decode(result.outputBytes!.take(5).toList()), '%PDF-');
   });
 
-  test('CSV to PDF creates a PDF and reports its formatting limitation', () async {
+  test('CSV to PDF creates a formatted table PDF', () async {
     final result = await PdfEngineService.executeOperation(
       PdfOperationRequest(
         featureId: 'csv_to_pdf',
         inputPath: '',
-        inputBytes: Uint8List.fromList(utf8.encode('name,amount\\nAlice,10')),
+        inputBytes: Uint8List.fromList(utf8.encode('name,amount\nAlice,10')),
       ),
     );
 
     expect(result.success, isTrue, reason: result.message);
     expect(result.outputBytes, isNotNull);
     expect(utf8.decode(result.outputBytes!.take(5).toList()), '%PDF-');
-    expect(result.message, contains('Table formatting is not currently supported'));
+    expect(result.message, 'CSV converted to a PDF table.');
   });
 
   test('empty input is rejected', () async {
