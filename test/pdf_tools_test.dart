@@ -166,6 +166,58 @@ void main() {
     }
   });
 
+
+  test('PDF rotation returns a valid PDF', () async {
+    final source = await PdfEngineService.executeOperation(
+      PdfOperationRequest(
+        featureId: 'txt_to_pdf',
+        inputPath: '',
+        inputBytes: Uint8List.fromList(utf8.encode('Rotate this page.')),
+      ),
+    );
+    final result = await PdfEngineService.executeOperation(
+      PdfOperationRequest(
+        featureId: 'rotate_pdf',
+        inputPath: '',
+        inputBytes: source.outputBytes,
+        parameters: {'angle': 90},
+      ),
+    );
+
+    expect(result.success, isTrue, reason: result.message);
+    expect(utf8.decode(result.outputBytes!.take(5).toList()), '%PDF-');
+  });
+
+  test('PDF protection and unlocking work as a round trip', () async {
+    final source = await PdfEngineService.executeOperation(
+      PdfOperationRequest(
+        featureId: 'txt_to_pdf',
+        inputPath: '',
+        inputBytes: Uint8List.fromList(utf8.encode('Protect this page.')),
+      ),
+    );
+    final protected = await PdfEngineService.executeOperation(
+      PdfOperationRequest(
+        featureId: 'protect_pdf',
+        inputPath: '',
+        inputBytes: source.outputBytes,
+        parameters: {'password': 'test-password'},
+      ),
+    );
+    expect(protected.success, isTrue, reason: protected.message);
+
+    final unlocked = await PdfEngineService.executeOperation(
+      PdfOperationRequest(
+        featureId: 'unlock_pdf',
+        inputPath: '',
+        inputBytes: protected.outputBytes,
+        parameters: {'password': 'test-password'},
+      ),
+    );
+    expect(unlocked.success, isTrue, reason: unlocked.message);
+    expect(utf8.decode(unlocked.outputBytes!.take(5).toList()), '%PDF-');
+  });
+
   test('empty input is rejected', () async {
     final result = await PdfEngineService.executeOperation(
       PdfOperationRequest(
