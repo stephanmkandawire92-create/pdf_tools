@@ -2,12 +2,16 @@ name: Flutter CI
 
 on:
   push:
-    branches: [master, "fix/**"]
+    branches: [master, "fix/**", "feat/**"]
   pull_request:
     branches: [master]
 
 permissions:
   contents: read
+
+concurrency:
+  group: flutter-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   analyze-and-test:
