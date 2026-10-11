@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:pdf/pdf.dart' show PdfColor;
 import 'package:pdf/widgets.dart' as pw;
 
 import '../domain/models/pdf_operation.dart';
@@ -151,10 +152,10 @@ class PdfEngineService {
             ),
             cellStyle: const pw.TextStyle(fontSize: 7),
             headerDecoration: const pw.BoxDecoration(
-              color: pw.PdfColor(0.91, 0.93, 0.96),
+              color: PdfColor(0.91, 0.93, 0.96),
             ),
             border: pw.TableBorder.all(
-              color: const pw.PdfColor(0.72, 0.75, 0.79),
+              color: const PdfColor(0.72, 0.75, 0.79),
               width: 0.5,
             ),
             cellPadding: const pw.EdgeInsets.all(4),
