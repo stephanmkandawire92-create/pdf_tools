@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import '../../domain/models/pdf_operation.dart';
 import '../../services/file_manager_service.dart';
@@ -54,17 +53,10 @@ class _ToolExecutionScreenState extends State<ToolExecutionScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Loaded document: ${path.split('/').last}')),
       );
-    } else {
-      // Auto fallback sample test document so uploading never stalls
-      final sample = await FileManagerService.createSampleTestPdf();
-      setState(() {
-        if (widget.feature.id == 'merge_pdf') {
-          _selectedFilePaths.add(sample);
-        }
-        _selectedFilePath = sample;
-      });
+    } else if (mounted) {
+      // A cancelled or failed picker must not silently substitute a sample file.
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Loaded sample test document successfully!')),
+        const SnackBar(content: Text('No file selected. Please choose a document and try again.')),
       );
     }
   }
@@ -112,12 +104,41 @@ class _ToolExecutionScreenState extends State<ToolExecutionScreen> {
       parameters: params,
     );
 
-    final res = await PdfEngineService.executeOperation(request);
+    PdfOperationResult res;
+    try {
+      res = await PdfEngineService.executeOperation(request);
 
-    if (res.success && res.outputBytes != null) {
-      await FileManagerService.saveOutputBytes(res.outputBytes!, res.outputName ?? 'output.pdf');
+      if (res.success && res.outputBytes != null) {
+        final savedFile = await FileManagerService.saveOutputBytes(
+          res.outputBytes!,
+          res.outputName ?? 'output.pdf',
+        );
+        if (savedFile == null) {
+          res = PdfOperationResult(
+            success: false,
+            message: 'The operation completed, but the output could not be saved. Check device storage permissions and available space.',
+          );
+        } else {
+          res = PdfOperationResult(
+            success: true,
+            message: '${res.message} Saved output to ${savedFile.path}',
+            outputPath: savedFile.path,
+            outputBytes: res.outputBytes,
+            outputName: res.outputName,
+            originalSize: res.originalSize,
+            compressedSize: res.compressedSize,
+            metadata: res.metadata,
+          );
+        }
+      }
+    } catch (_) {
+      res = PdfOperationResult(
+        success: false,
+        message: 'The operation could not be completed. Please try again with a valid input file.',
+      );
     }
 
+    if (!mounted) return;
     setState(() {
       _isProcessing = false;
       _result = res;

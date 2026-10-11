@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
@@ -104,14 +105,24 @@ class FileManagerService {
       final prefs = await SharedPreferences.getInstance();
       final list = prefs.getStringList(_recentFilesKey) ?? [];
       return list.map((item) {
-        final parts = item.split('|');
-        if (parts.length >= 4) {
-          return RecentFileItem(
-            path: parts[0],
-            name: parts[1],
-            timestamp: DateTime.tryParse(parts[2]) ?? DateTime.now(),
-            size: int.tryParse(parts[3]) ?? 0,
-          );
+        try {
+          // Read the JSON format first; keep compatibility with older delimiter records.
+          if (item.trimLeft().startsWith('{')) {
+            return RecentFileItem.fromJson(
+              Map<String, dynamic>.from(jsonDecode(item) as Map),
+            );
+          }
+          final parts = item.split('|');
+          if (parts.length >= 4) {
+            return RecentFileItem(
+              path: parts[0],
+              name: parts[1],
+              timestamp: DateTime.tryParse(parts[2]) ?? DateTime.now(),
+              size: int.tryParse(parts[3]) ?? 0,
+            );
+          }
+        } catch (_) {
+          // Ignore a corrupted recent-file entry without losing the other entries.
         }
         return null;
       }).whereType<RecentFileItem>().toList();
@@ -137,7 +148,7 @@ class FileManagerService {
       }
 
       final prefs = await SharedPreferences.getInstance();
-      final serialized = recents.map((r) => '${r.path}|${r.name}|${r.timestamp.toIso8601String()}|${r.size}').toList();
+      final serialized = recents.map((r) => jsonEncode(r.toJson())).toList();
       await prefs.setStringList(_recentFilesKey, serialized);
     } catch (_) {}
   }
