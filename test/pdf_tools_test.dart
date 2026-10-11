@@ -64,6 +64,35 @@ void main() {
     expect(result.message, 'CSV converted to a PDF table.');
   });
 
+  test('CSV with quoted commas and escaped quotes converts successfully', () async {
+    final result = await PdfEngineService.executeOperation(
+      PdfOperationRequest(
+        featureId: 'csv_to_pdf',
+        inputPath: '',
+        inputBytes: Uint8List.fromList(
+          utf8.encode('name,description\nAlice,"Hello, ""world"""'),
+        ),
+      ),
+    );
+
+    expect(result.success, isTrue, reason: result.message);
+    expect(utf8.decode(result.outputBytes!.take(5).toList()), '%PDF-');
+    expect(result.message, 'CSV converted to a PDF table.');
+  });
+
+  test('malformed quoted CSV is rejected', () async {
+    final result = await PdfEngineService.executeOperation(
+      PdfOperationRequest(
+        featureId: 'csv_to_pdf',
+        inputPath: '',
+        inputBytes: Uint8List.fromList(utf8.encode('name,description\nAlice,"unfinished')),
+      ),
+    );
+
+    expect(result.success, isFalse);
+    expect(result.outputBytes, isNull);
+  });
+
   test('empty input is rejected', () async {
     final result = await PdfEngineService.executeOperation(
       PdfOperationRequest(
