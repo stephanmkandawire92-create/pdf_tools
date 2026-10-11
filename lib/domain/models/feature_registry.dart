@@ -156,7 +156,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.conversion,
       inputFormats: ['PDF'],
       outputFormats: ['PDF/A-1b', 'PDF/A-2b'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.implementedWithLimitations, note: 'Offline PDF/A conversion'),
       iconKey: IconDataKey.pdfa,
     ),
     PdfFeature(
@@ -522,7 +522,7 @@ class FeatureRegistry {
       category: PdfOperationCategory.security,
       inputFormats: ['PDF'],
       outputFormats: ['PDF'],
-      capability: PlatformCapability(status: PlatformCapabilityStatus.notImplemented, note: 'Not yet available in the current processing engine'),
+      capability: PlatformCapability(status: PlatformCapabilityStatus.implementedWithLimitations, note: 'Flattens PDF form fields into static content'),
       iconKey: IconDataKey.flatten,
     ),
   ];
