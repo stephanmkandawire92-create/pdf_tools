@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:image/image.dart' as img;
 
 void main() {
@@ -63,13 +64,13 @@ void main() {
 
   for (final filename in filenames) {
     final image = img.Image(width: 128, height: 128);
-    img.fill(image, color: img.ColorRgb8(33, 150, 243)); // Blue base
+    img.fill(image, color: img.ColorRgb8(33, 150, 243));
     img.fillRect(image, x1: 16, y1: 16, x2: 112, y2: 112, color: img.ColorRgb8(255, 255, 255));
-    img.fillRect(image, x1: 16, y1: 16, x2: 112, y2: 44, color: img.ColorRgb8(229, 57, 53)); // Red header band
+    img.fillRect(image, x1: 16, y1: 16, x2: 112, y2: 44, color: img.ColorRgb8(229, 57, 53));
 
     final pngBytes = img.encodePng(image);
     final file = File('assets/icons/$filename');
     file.writeAsBytesSync(pngBytes);
-    print('Generated assets/icons/$filename');
+    stderr.writeln('Generated assets/icons/$filename');
   }
 }

@@ -15,32 +15,34 @@ class AppToolIcon extends StatelessWidget {
   });
 
   List<Color> _getGradientColors() {
-    if (featureId == null) return [const Color(0xFFEF4444), const Color(0xFFDC2626)]; // Red
-    final fid = featureId!.toLowerCase();
+    if (featureId == null) {
+      return const [Color(0xFFEF4444), Color(0xFFDC2626)];
+    }
 
+    final fid = featureId!.toLowerCase();
     if (fid.contains('word') || fid.contains('txt') || fid.contains('rtf')) {
-      return [const Color(0xFF3B82F6), const Color(0xFF1D4ED8)]; // Blue gradient
+      return const [Color(0xFF3B82F6), Color(0xFF1D4ED8)];
     }
     if (fid.contains('excel') || fid.contains('csv') || fid.contains('merge') || fid.contains('split') || fid.contains('organize') || fid.contains('rotate') || fid.contains('delete') || fid.contains('extract')) {
-      return [const Color(0xFF10B981), const Color(0xFF059669)]; // Green gradient
+      return const [Color(0xFF10B981), Color(0xFF059669)];
     }
     if (fid.contains('powerpoint') || fid.contains('ppt')) {
-      return [const Color(0xFFF97316), const Color(0xFFEA580C)]; // Orange gradient
+      return const [Color(0xFFF97316), Color(0xFFEA580C)];
     }
     if (fid.contains('ocr') || fid.contains('scan') || fid.contains('image') || fid.contains('jpg') || fid.contains('png')) {
-      return [const Color(0xFF8B5CF6), const Color(0xFF7C3AED) ]; // Purple gradient
+      return const [Color(0xFF8B5CF6), Color(0xFF7C3AED)];
     }
     if (fid.contains('compress') || fid.contains('zip')) {
-      return [const Color(0xFF14B8A6), const Color(0xFF0D9488)]; // Teal gradient
+      return const [Color(0xFF14B8A6), Color(0xFF0D9488)];
     }
     if (fid.contains('protect') || fid.contains('unlock') || fid.contains('lock')) {
-      return [const Color(0xFFF59E0B), const Color(0xFFD97706)]; // Amber gradient
+      return const [Color(0xFFF59E0B), Color(0xFFD97706)];
     }
     if (fid.contains('sign')) {
-      return [const Color(0xFFEC4899), const Color(0xFFDB2777)]; // Pink gradient
+      return const [Color(0xFFEC4899), Color(0xFFDB2777)];
     }
 
-    return [const Color(0xFFEF4444), const Color(0xFFDC2626)]; // Default Red gradient
+    return const [Color(0xFFEF4444), Color(0xFFDC2626)];
   }
 
   IconData _getVectorIcon() {
